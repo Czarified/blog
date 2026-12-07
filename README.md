@@ -22,12 +22,21 @@ If you know Python, think of this as a build script that renders Jinja-style tem
 | File | Why |
 | --- | --- |
 | `layouts/index.html` | Hero image comes from `hugo.toml`; images are cropped instead of stretched. |
-| `layouts/partials/head.html` | Preloads your hero image; loads the math font CSS on pages with math; sets the post text width from `post_width`. |
+| `layouts/partials/head.html` | Preloads your hero image; loads the math font CSS on pages with math; sets the post text width from `post_width`; sets the site colors. |
 | `layouts/partials/post-tile.html`, `layouts/_default/single.html` | `featured_image` can be a file in the post's own folder. |
 | `layouts/_markup/render-passthrough.html` | Renders `$...$` math with KaTeX. |
 | `layouts/_markup/render-image.html`, `layouts/_shortcodes/figure.html` | Clicking an image in a post opens the full-size file in a new tab. |
 
 **Post text width:** set `post_width` under `[params]` in `hugo.toml` (now `'80ch'`, about 80 characters per line; the theme's default was `'65ch'`). Any CSS length works, such as `'56rem'` or `'900px'`.
+
+**Colors:** the palette is the `:root { ... }` block at the top of the `<style>` section in `layouts/partials/head.html`. Change a hex value there to recolor the site.
+
+| Color | Used for |
+| --- | --- |
+| `#619b59` sage | Main accent (`--color-primary-500`). The other `--color-primary-*` steps are lighter/darker shades of it. Links and buttons use the darker `600` step so they're readable on white. |
+| `#393a10` olive | Deepest accent (`--color-primary-800`): button hover, focus rings. |
+| `#474747` charcoal | Post body text in light mode. |
+| `#d6b299` sand | Blockquote and table-header lines, selected-text highlight; a pale version sits behind inline code. |
 
 ## One-time setup (Windows)
 

@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
 <link rel="manifest" href="/favicon/site.webmanifest">
-<link rel="mask-icon" href="/favicon/safari-pinned-tab.svg" color="#5bbad5">
+<link rel="mask-icon" href="/favicon/safari-pinned-tab.svg" color="#393a10">
 <meta name="msapplication-TileColor" content="#da532c">
 <meta name="theme-color" content="#ffffff">
 {{ partial "meta" . }}
@@ -80,6 +80,33 @@ The x-cloak directive is located in the head partial to prevent rollup from Vite
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
 {{ end }}
 <style>
+  /* Override: site color palette. These variables replace the theme's indigo
+     accent everywhere (buttons, links, code, focus rings), in light and dark mode.
+     Palette: sage #619b59 (accent), olive #393a10 (deep accent), charcoal #474747
+     (post text), sand #d6b299 (warm details). The other steps are tints/shades of sage. */
+  :root {
+    --color-primary-100: #e3eee1;
+    --color-primary-200: #c6dcc2;
+    --color-primary-300: #a2c69c;
+    --color-primary-400: #7fb077;
+    --color-primary-500: #619b59;
+    --color-primary-600: #4c7e45; /* links/buttons on white: darker than #619b59 for readable contrast */
+    --color-primary-700: #3f6438;
+    --color-primary-800: #393a10;
+    --color-primary-900: #2a2b0b;
+    --color-indigo-300: var(--color-primary-300);
+    --color-indigo-400: var(--color-primary-400);
+    --color-indigo-500: var(--color-primary-500);
+    --color-indigo-600: var(--color-primary-600);
+    --color-indigo-700: var(--color-primary-700);
+    --color-indigo-800: var(--color-primary-800);
+  }
+  /* Light mode only: the theme's `.dark .prose ...` rules are more specific and still win in dark mode */
+  .prose { color: #474747; }
+  .prose blockquote { border-left-color: #d6b299; }
+  .prose thead { border-bottom-color: #d6b299; }
+  .prose :not(pre) > code { background-color: #f4ece5; }
+  ::selection { background-color: #d6b299; color: #393a10; }
   /* Wide equations and tables scroll sideways instead of overflowing on phones */
   .prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
   .prose table { display: block; overflow-x: auto; }
