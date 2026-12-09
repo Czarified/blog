@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 11.2 60 43.6" role="img" aria-label="Back of the Envelope">
+  <!-- Back of an envelope in the site palette, tilted slightly.
+       Light colors on purpose: the nav bar behind it is near-black.
+       The viewBox is cropped tight to the envelope (about 1.38 : 1), so it fills the
+       50 x 36 px box set in layouts/partials/nav.html. -->
+  <g transform="rotate(-5 32 33)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- envelope body (pale sand) -->
+    <rect x="5" y="15" width="54" height="36" rx="4" fill="#ebe4d8"/>
+    <!-- bottom and side folds -->
+    <path d="M7 49 L28 32 M57 49 L36 32" fill="none" stroke="#a8a48f" stroke-width="2"/>
+    <!-- top flap (sand) -->
+    <path d="M6 17 L32 37 L58 17 Z" fill="#d6b299" stroke="#d6b299" stroke-width="2"/>
+    <!-- wax seal (sage), olive ring -->
+    <circle cx="32" cy="36" r="9.5" fill="#619b59" stroke="#393a10" stroke-width="1.5"/>
+    <!-- "approximately equal" on the seal: back-of-the-envelope math -->
+    <path d="M26.5 33.6 Q29.25 30.9 32 33.6 T37.5 33.6 M26.5 38.8 Q29.25 36.1 32 38.8 T37.5 38.8" fill="none" stroke="#faf8f3" stroke-width="2.6"/>
+  </g>
+</svg>
