@@ -7,7 +7,7 @@
 <link rel="manifest" href="/favicon/site.webmanifest">
 <link rel="mask-icon" href="/favicon/safari-pinned-tab.svg" color="#393a10">
 <meta name="msapplication-TileColor" content="#da532c">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#16170f">
 {{ partial "meta" . }}
 
 {{/* DNS prefetch and preconnect for external resources */}}
@@ -100,7 +100,34 @@ The x-cloak directive is located in the head partial to prevent rollup from Vite
     --color-indigo-600: var(--color-primary-600);
     --color-indigo-700: var(--color-primary-700);
     --color-indigo-800: var(--color-primary-800);
+    /* Neutrals: the theme's gray (blue-tinted) and zinc (violet-tinted) scales paint every
+       background: page, hero, cards, nav, footer, code blocks. These replace them with warm
+       steps: sand-tinted paper at the light end, olive-tinted charcoal at the dark end. */
+    --color-gray-50: #faf8f3;  /* page background, post cards (light) */
+    --color-gray-100: #f3eee5;
+    --color-gray-200: #ebe4d8; /* home page hero band (light) */
+    --color-gray-300: #dcd2c2; /* tag chips */
+    --color-gray-400: #a8a48f; /* secondary text (dark) */
+    --color-gray-500: #6b6857; /* secondary text (light) */
+    --color-gray-600: #55544a;
+    --color-gray-700: #414236;
+    --color-gray-800: #2e3025;
+    --color-gray-900: #22241a; /* headings (light); footer, post cards, hero (dark) */
+    --color-gray-950: #16170f; /* nav bar, page background (dark) */
+    --color-zinc-100: var(--color-gray-100);
+    --color-zinc-200: #e4dfd3; /* post text (dark) */
+    --color-zinc-300: var(--color-gray-300);
+    --color-zinc-600: var(--color-gray-600);
+    --color-zinc-700: var(--color-gray-700);
+    --color-zinc-800: var(--color-gray-800);
+    --color-zinc-900: var(--color-gray-900); /* code block background */
+    /* Green heading text (.heading-accent): very dark green on light backgrounds,
+       pale sage in dark mode, where a dark green would vanish */
+    --color-heading-light: #16260b;
+    --color-heading-dark: var(--color-primary-300);
   }
+  .heading-accent { color: var(--color-heading-light); }
+  .dark .heading-accent { color: var(--color-heading-dark); }
   /* Light mode only: the theme's `.dark .prose ...` rules are more specific and still win in dark mode */
   .prose { color: #474747; }
   .prose blockquote { border-left-color: #d6b299; }

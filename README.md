@@ -23,6 +23,7 @@ If you know Python, think of this as a build script that renders Jinja-style tem
 | --- | --- |
 | `layouts/index.html` | Hero image comes from `hugo.toml`; images are cropped instead of stretched. |
 | `layouts/partials/head.html` | Preloads your hero image; loads the math font CSS on pages with math; sets the post text width from `post_width`; sets the site colors. |
+| `layouts/partials/nav.html` | Shows the logo at 50 × 36 px (the theme's was a 36 × 36 square) so the wide envelope can be bigger without making the nav bar taller. |
 | `layouts/partials/post-tile.html`, `layouts/_default/single.html` | `featured_image` can be a file in the post's own folder. |
 | `layouts/_markup/render-passthrough.html` | Renders `$...$` math with KaTeX. |
 | `layouts/_markup/render-image.html`, `layouts/_shortcodes/figure.html` | Clicking an image in a post opens the full-size file in a new tab. |
@@ -37,6 +38,8 @@ If you know Python, think of this as a build script that renders Jinja-style tem
 | `#393a10` olive | Deepest accent (`--color-primary-800`): button hover, focus rings. |
 | `#474747` charcoal | Post body text in light mode. |
 | `#d6b299` sand | Blockquote and table-header lines, selected-text highlight; a pale version sits behind inline code. |
+| `#16260b` dark green | Green heading text in light mode (the home page's blog-section heading, class `heading-accent`). Dark mode uses pale sage (`--color-heading-dark`), because a dark green is unreadable on the dark background. |
+| `#faf8f3` … `#16170f` warm neutrals | Every background, border and gray text (`--color-gray-*` and `--color-zinc-*`). The light steps are sand-tinted (page, cards, hero band); the dark steps are olive-tinted (nav, footer, dark mode, code blocks). They replace the theme's grays, which had a blue/purple cast. |
 
 ## One-time setup (Windows)
 
@@ -89,7 +92,7 @@ These are plain files in `static/`. A file in the repo's `static/` folder replac
 
 | What | File to create | Format and size |
 | --- | --- | --- |
-| Logo at the top left of every page | `static/images/site-logo.svg` | **SVG**, square, light-colored (the nav bar is near-black). Shown at 36 × 36 px. |
+| Logo at the top left of every page | `static/images/site-logo.svg` | **SVG**, light-colored (the nav bar is near-black). Shown at 50 × 36 px (set in `layouts/partials/nav.html`); crop the SVG's `viewBox` tight so the art fills that box. |
 | Browser tab icon | `static/favicon/favicon-16x16.png`, `favicon-32x32.png`, `favicon.ico` | PNG at those exact sizes, plus an ICO. |
 | Phone home-screen icons | `static/favicon/apple-touch-icon.png` (180 × 180), `android-chrome-192x192.png`, `android-chrome-256x256.png`, `mstile-150x150.png`, `safari-pinned-tab.svg` | PNG at the size in the name; the Safari one is a single-color SVG. |
 | Image shown when a link is shared (Slack, LinkedIn, etc.) | the file named by `og_image` in `hugo.toml` (now `static/images/tailbliss-cover.png`) | PNG or JPG, 1200 × 630. |
